@@ -22,6 +22,7 @@ export default async function Profile() {
         username: user.username,
         imageUrl: user.imageUrl,
         firstName: user.firstName,
+        bio: user.unsafeMetadata?.bio || "Digital explorer & creator. Loving the anti-gravity vibes! ☁️✨",
     };
 
     return <ProfileContent user={userData} />;

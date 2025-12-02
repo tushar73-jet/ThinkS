@@ -65,7 +65,7 @@ const ProfileContent = ({ user }) => {
     const handleFollow = () => {
         const newFollowingState = !isFollowing;
         setIsFollowing(newFollowingState);
-        
+
         if (newFollowingState) {
             const followedUsers = JSON.parse(localStorage.getItem('followedUsers') || '[]');
             const userExists = followedUsers.some(u => u.username === user.username);
@@ -157,7 +157,7 @@ const ProfileContent = ({ user }) => {
                             </div>
                             <p className="text-slate-500 font-medium mb-4">@{user.username || user.firstName?.toLowerCase()}</p>
                             <p className="text-slate-700 max-w-lg leading-relaxed text-base">
-                                Digital explorer & creator. Loving the anti-gravity vibes! ☁️✨<br />Building the future of thought sharing.
+                                {user.bio}
                             </p>
 
                             <div className="flex gap-4 mt-4 text-sm text-slate-500 font-medium">
@@ -166,11 +166,10 @@ const ProfileContent = ({ user }) => {
                             </div>
                             <button
                                 onClick={handleFollow}
-                                className={`hidden md:block mt-6 py-2 px-6 rounded-full font-bold transition-all ${
-                                    isFollowing
+                                className={`hidden md:block mt-6 py-2 px-6 rounded-full font-bold transition-all ${isFollowing
                                         ? 'bg-slate-200 text-slate-900 hover:bg-slate-300'
                                         : 'bg-[#1B3C53] text-white hover:bg-[#234C68]'
-                                }`}
+                                    }`}
                             >
                                 {isFollowing ? 'Following' : 'Follow'}
                             </button>
@@ -193,11 +192,10 @@ const ProfileContent = ({ user }) => {
                             </div>
                             <button
                                 onClick={handleFollow}
-                                className={`w-full py-2 px-4 rounded-full font-bold transition-all ${
-                                    isFollowing
+                                className={`w-full py-2 px-4 rounded-full font-bold transition-all ${isFollowing
                                         ? 'bg-slate-200 text-slate-900 hover:bg-slate-300'
                                         : 'bg-[#1B3C53] text-white hover:bg-[#234C68]'
-                                }`}
+                                    }`}
                             >
                                 {isFollowing ? 'Following' : 'Follow'}
                             </button>
